@@ -1,0 +1,10 @@
+{
+  "name": "wp-admin-branding",
+  "version": "1.0.0",
+  "description": "Turn wp-admin into a clean, branded client panel that follows the site theme (plain PHP + CSS, no React).",
+  "author": {
+    "name": "Mohammad Al-Masri"
+  },
+  "repository": "https://github.com/Mohammadalmasri27/wp-admin-branding-skill",
+  "keywords": ["wordpress", "wp-admin", "dashboard", "branding", "rtl", "arabic"]
+}

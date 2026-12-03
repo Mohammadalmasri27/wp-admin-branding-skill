@@ -1,0 +1,14 @@
+{
+  "name": "wp-admin-branding-skill",
+  "owner": {
+    "name": "Mohammad Al-Masri"
+  },
+  "plugins": [
+    {
+      "name": "wp-admin-branding",
+      "source": "./",
+      "description": "Turn wp-admin into a clean, branded client panel that follows the site theme (plain PHP + CSS, no React).",
+      "version": "1.0.0"
+    }
+  ]
+}
