@@ -198,12 +198,18 @@ body:not(.rtl) #adminmenuwrap::before { background-position: left center; }
 #adminmenu li.wab-menu-classic a:hover .wab-switch.is-on { background: #555; }
 #adminmenu li.wab-menu-classic a:hover .wab-switch.is-on i { inset-inline-start: 15px; }
 @media screen and (min-width: 783px) {
-	#adminmenu { padding-bottom: 96px; }
+	/* Sidebar as a column: the switch sits at the bottom when the menu is short,
+	   stays visible (sticky) while a long menu scrolls, and never covers the last link. */
+	#adminmenuwrap { display: flex; flex-direction: column; box-sizing: border-box; }
+	#adminmenu { flex: 1 0 auto; display: flex; flex-direction: column; padding-bottom: 0; }
+	#adminmenu li.wab-menu-foot { margin-bottom: 28px; } /* room for the fade above the switch */
 	#adminmenu li.wab-menu-classic {
-		position: fixed; bottom: 0; right: 0; width: var(--wab-menu); margin: 0; padding: 18px 14px 16px; box-sizing: border-box;
-		background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 28%); z-index: 2;
+		position: sticky; bottom: 0; margin: auto 0 0; padding: 12px 0 16px; z-index: 2; background: #fff;
 	}
-	body:not(.rtl) #adminmenu li.wab-menu-classic { right: auto; left: 0; }
+	#adminmenu li.wab-menu-classic::before {
+		content: ""; position: absolute; inset-inline: 0; top: -24px; height: 24px; pointer-events: none;
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff);
+	}
 }
 
 /* Mobile menu button. */
